@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero or negative constant would trivialize the inequality. The target excludes both.",
+      "clause": "uniform-constant",
+      "conclusion": "The same constant multiplies the scale for every admitted size and point set.",
+      "definitions": "The website’s Vinogradov lower bound uses one absolute positive constant.",
+      "dependencies": "This quantifier is expressed with the real order. In the upstream Big O form, the eventual positive multiplier is inverted to give the lower bound constant.",
+      "hypotheses": "The conjunction explicitly requires the constant to be strictly positive.",
+      "nonvacuity": "A positive constant yields a positive lower bound at every admitted size because the scale is strictly positive there.",
+      "quantifiers": "The target chooses the real constant before the threshold, the size and the point set.",
+      "scope_and_credit": "This uniform constant expresses the lower bound conjectured by Erdős on page 86 of his 1957 article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size two is admitted when the threshold is two. Sizes zero and one lie below the threshold. Every admitted size has a positive logarithm and square root. Reducing the constant can extend an eventual bound to all sizes from two onward because the finitely many additional sizes each have at least one distance.",
+      "clause": "point-count-threshold",
+      "conclusion": "Every size at or above the chosen threshold is in scope.",
+      "definitions": "The cutoff expresses sufficiently large sizes. On natural numbers this means eventually at infinity.",
+      "dependencies": "The natural-number order gives the cutoff. The positivity of the real logarithm above one justifies the classical quotient.",
+      "hypotheses": "The threshold is at least two, and the bound is required when the size is at least the threshold.",
+      "nonvacuity": "There are natural numbers at and above any such threshold, and a planar set of each size exists.",
+      "quantifiers": "One natural-number threshold precedes the universal quantifier over sizes.",
+      "scope_and_credit": "The cutoff makes the asymptotic range explicit. The source prescribes an order for large point counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Point sets of size two may consist of any two unequal planar points. Larger sets may be collinear or contain repeated distances.",
+      "clause": "all-planar-sets",
+      "conclusion": "For each size the universal statement is equivalent to the bound on the least attained distance count.",
+      "definitions": "A Finset gives distinct members. The space is the same two-dimensional real Euclidean space denoted by the upstream plane notation.",
+      "dependencies": "The fixed upstream plane notation expands to EuclideanSpace over the reals indexed by Fin 2. Its minimum is the infimum of feasible natural-number counts.",
+      "hypotheses": "The finite set must have exactly the specified size. Collinear sets and grids satisfy the same domain conditions as all other configurations.",
+      "nonvacuity": "Taking as many consecutive integer-coordinate points on a line as required gives a witness for every size. The nonempty set of possible natural-number distance counts therefore has an attained minimum.",
+      "quantifiers": "For each admitted size, the target quantifies over every finite set of planar points.",
+      "scope_and_credit": "This implements the collection of configurations in Erdős’s 1957 definition of the minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two points give one value. Three vertices of an equilateral triangle also give one value.",
+      "clause": "distinct-distance-values",
+      "conclusion": "Interchanging endpoints or using another pair at the same distance adds no new value.",
+      "definitions": "The Euclidean metric gives the norm of the difference. Set cardinality counts distinct real values.",
+      "dependencies": "The fixed upstream distanceSet is the image of the distance map on Finset.offDiag. The frozen Set.ncard therefore agrees with the upstream Finset cardinality.",
+      "hypotheses": "Both endpoints belong to the point set and the endpoints are unequal, so each counted distance is positive.",
+      "nonvacuity": "The distance set is the image of the finite collection of pairs of different points. It contains a value whenever the set has at least two points.",
+      "quantifiers": "A real value belongs to the distance set when some two unequal members of the point set realize it.",
+      "scope_and_credit": "Erdős counts all pairs with increasing indices. Either orientation yields the same distance. A pinned distance set fixes one endpoint and is a subset of the all-pairs distance set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size two the denominator is positive and the count equals one. At sufficiently large sizes the natural logarithm is unbounded, so the two logarithmic scales remain distinct.",
+      "clause": "square-root-log-lower-bound",
+      "conclusion": "The inequality places the conjectured expression below the distance count. The square root logarithm scale exceeds the Guth–Katz scale by a factor of the square root of the logarithm, which grows without bound.",
+      "definitions": "Real.sqrt is applied to Real.log of the point count. The cardinality is cast from a natural number to a real number.",
+      "dependencies": "The pinned upstream declaration at lines 45 to 53 uses Big O in the direction from the positive scale to the minimum count. On these eventual nonnegative values, this is equivalent to the frozen inequality after rescaling by a positive constant.",
+      "hypotheses": "The positive constant and positive denominator give a well-defined positive multiple of the proposed scale.",
+      "nonvacuity": "For every admitted size the lower bound is positive and the count on the right is finite. Keeping exactly the required number of points in a square grid with side equal to the ceiling of the square root of that size preserves the known upper bound up to a constant.",
+      "quantifiers": "The inequality applies to every point set at each size covered by the common threshold.",
+      "scope_and_credit": "The sharp scale comes from Erdős’s conjecture and the square grid upper bound. Guth and Katz proved the weaker all-pairs bound. A claim at the sharp scale for one pin, many pins or the average over pins implies the all-pairs bound because every pin counts a subset of the all-pairs values. Those claims belong to the pinned variants.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "353d3f733b9c945b8fe518e8a825f7c99e6c06bb0daee48766e92b6a4a26ceec",
+  "repository": "lean4human/L4H-20261212-203304-F25B-PlanarDistinctDistancesHaveSquareRootLogLowerBound",
+  "reviewer_operation": "site-review-WTJX3d4s-zRRY9e8cZLCDt7To1gspOgRM8XfiVbMgkQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős defines the minimum over all planar configurations in Section 1 of his 1957 article. He explicitly conjectures a strict lower bound of the stated square root logarithm order on page 86. The frozen universal form is equivalent because a lower bound holds for every configuration exactly when it holds for the attained minimum. Halving the constant converts the weak inequality to the strict inequality. The pinned question follows separately on page 86, and the sum over centers is discussed separately on page 87. Theorem 1 of the 1946 paper gives the square grid upper bound. Guth and Katz’s Theorem 1.1 gives the weaker full logarithm lower bound. MacArthur and Sheffer’s dated preprint describes the remaining gap in Section 1. These references and the pinned Formal Conjectures statement are recorded in revision 3. The conjecture covers the complete main question on the Erdős Problems 89 page.",
+  "source_digest": "fe18cf3ce37911aae5fd3e28c49d1ed916c531a21944867029270cbea5e32f70",
+  "target_id": "proposition"
+}
