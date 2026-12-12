@@ -31,8 +31,8 @@
         "locator": "Néhány geometriai problémáról, Section 1, p. 86, the conjecture after Moser’s lower bound. Erdős Problems, Problem 89, main question.",
         "path": "README.md",
         "prior_credit": "Paul Erdős gave the square lattice upper bound in 1946 and stated the matching lower bound as a conjecture in his 1957 article. Larry Guth and Nets Hawk Katz proved a universal lower bound of the number of points divided by its logarithm. The Formal Conjectures contributors recorded the conjectured sharper lower bound in Lean.",
-        "revision": "8b31bf78a0c4ce9197dca55a92f461c91b42aaf8",
-        "sha256": "a6c0964cd1e92ef58f5e69bfeab8b772c80f7ce220483e0523c96099b2cfbda4"
+        "revision": "baeb7985763c195fcd5a3b343bfdc350d258179c",
+        "sha256": "fe18cf3ce37911aae5fd3e28c49d1ed916c531a21944867029270cbea5e32f70"
       },
       "state": "preparing",
       "target_digest": "c95d4a806e2b444754bad46b6cce1bbbb916115f99fa5f7d82c0cd99511c4db5"
