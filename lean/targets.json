@@ -24,6 +24,30 @@
           "value": "证明该命题就能确定所有同样大小的平面点集中，不同距离种数最小值的渐近阶。否证则表明，任给一个正常数，都有任意大的点集，其不同距离种数低于该常数乘以方格构造的数量级。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold is existential and can exceed two. Two distinct points give one positive distance. Zero and one lie outside the classical positive-denominator range. If needed, finitely many sizes between two and the eventual threshold can be covered by reducing the constant because every such set has at least one distance.",
+        "correspondence": {
+          "conclusion": "The number of distinct distance values is at least the constant times the point count divided by the square root of its natural logarithm.",
+          "correspondence": "The 1957 article states a strict lower bound for the minimum over all sets. The frozen statement uses a weak inequality for every set. Halving a positive constant recovers strictness because the scale is positive throughout the admitted range. The fixed Formal Conjectures statement expresses the same lower bound as Big O of the minimum distance count.",
+          "definitions": "A finite set of points in two-dimensional real Euclidean space contributes each positive distance between different members once. The logarithm is natural.",
+          "hypotheses": "The conjecture requires one positive real constant and one natural-number threshold of at least two. Every size at or above that threshold and every planar set of exactly that size are covered.",
+          "reviewer": "site-review-WTJX3d4s-zRRY9e8cZLCDt7To1gspOgRM8XfiVbMgkQ",
+          "scope": "The target concerns the union of distance values over all pairs. The 1957 article separately asks about a single center on page 86 and about the sum of counts over centers on page 87. Erdős Problems 604 treats pinned distances. Guth and Katz established the weaker lower bound with the full logarithm in the denominator. The 1946 square grid construction supplies an upper bound for the minimum.",
+          "source_statement": "Erdős Problems 89 asks “Does every set of $n$ distinct points in $\\mathbb{R}^2$ determine $\\gg n/\\sqrt{\\log n}$ many distinct distances?” In Section 1, page 86 of his 1957 article, Erdős defines the minimum using pairs with different indices and conjectures the matching lower bound after stating Moser’s result."
+        },
+        "dependencies": "The frozen proposition uses Mathlib’s Euclidean metric, finite-set cardinalities, real logarithm and real square root. The comparison uses Erdos89.erdos_89 at Formal Conjectures commit 9bc65daced6ad17f08f3fada894af359ce75c38b and the definitions in Geometry/2d.lean and Geometry/Metric.lean at the same commit.",
+        "domains": "Points range over the entire Euclidean plane, including collinear configurations. Point counts and distance cardinalities are natural numbers. Distances and the analytic scale are real numbers.",
+        "evidence": {
+          "audit_sha256": "3bf165610acb0d830f8ecd243700ec487f9a6243dc7490d7b21b8b6995b0b52e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "353d3f733b9c945b8fe518e8a825f7c99e6c06bb0daee48766e92b6a4a26ceec"
+        },
+        "nonvacuity": "For every natural number, that many distinct integer-coordinate points on a line give a planar set of the required size. For any such finite set, its distance values form a finite image of pairs of different points.",
+        "preparer": "site-publication-baeb7985763c195fcd5a3b343bfdc350d258179c",
+        "reviewer": "site-review-WTJX3d4s-zRRY9e8cZLCDt7To1gspOgRM8XfiVbMgkQ",
+        "source_sha256": "fe18cf3ce37911aae5fd3e28c49d1ed916c531a21944867029270cbea5e32f70",
+        "target_digest": "c95d4a806e2b444754bad46b6cce1bbbb916115f99fa5f7d82c0cd99511c4db5"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "baeb7985763c195fcd5a3b343bfdc350d258179c",
         "sha256": "fe18cf3ce37911aae5fd3e28c49d1ed916c531a21944867029270cbea5e32f70"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c95d4a806e2b444754bad46b6cce1bbbb916115f99fa5f7d82c0cd99511c4db5"
     }
   }
